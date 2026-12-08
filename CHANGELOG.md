@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.12
+
+- The README lists every setting of a chart's `style`: the 24 colours, the
+  rings, the sizes, each aspect's lines and the parts that can be switched
+  off, with an example of a full design. The API's schema now publishes
+  them as `ChartStyle`, each with what it draws, so they can also be read at
+  `https://api.astromansion.com/docs`. The methods are unchanged.
+
 ## 0.3.11
 
 - A technique's answer carries notes beside its result. `defaults` names

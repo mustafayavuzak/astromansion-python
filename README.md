@@ -1014,6 +1014,56 @@ as `#123456`. The server validates style sections, ring order and the
 options each kind reads. `render_svg` and `render_png` also take `style`
 inside their `options`.
 
+A style controls every part the Chart Designer does. The API's schema
+(`https://api.astromansion.com/openapi.json`, browsable at
+`https://api.astromansion.com/docs`) lists each setting as `ChartStyle` with
+what it draws:
+
+- `colors`: 24 parts, such as `zodiac_fill`, `sign_dividers`,
+  `axis_lines`, `house_ring`, `highlight` and `ground`. A fill such as
+  `background`, `zodiac_fill`, `inner_fill` or `highlight` also takes
+  `"none"`. A part left out keeps the preset's colour.
+- `geometry`: where the rings fall, each a fraction of the radius between
+  0 and 1, kept in order from the outside in.
+- `sizes`: the symbols and the lettering, each a multiple of the default
+  up to 4.
+- `lines`: every line's width, and each aspect's own `color`, `width` and
+  `show`, keyed by its name, such as `Square`.
+- `show`: eleven parts that can be switched off, such as `ticks`,
+  `degrees`, `names`, `cusp_degrees`, `watermark` and `canvas_background`.
+
+The Chart Designer's "Copy API request" writes a design in this form.
+
+```python
+client.render_chart(
+    type="natal",
+    format="svg",
+    birth=birth,
+    options={
+        "style": {
+            "preset": "ink",
+            "colors": {
+                "background": "none",
+                "zodiac_fill": "none",
+                "zodiac_outline": "#2b2b2b",
+                "sign_symbols": "#4b3cc4",
+                "house_lines": "#123456",
+                "axis_lines": "#123456",
+            },
+            "sizes": {"body_symbols": 1.2},
+            "lines": {
+                "aspects": {
+                    "Square": {"color": "#c0392b", "width": 1.5},
+                    "Sextile": {"show": False},
+                }
+            },
+            "show": {"house_numbers": False},
+        },
+    },
+    output="designed-chart.svg",
+)
+```
+
 `style.show.watermark` controls the faint centre logo. Set
 `style.show.canvas_background` to `False` for a painted wheel with
 transparent surroundings. Both default to `True` in the API. The designer
