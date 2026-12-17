@@ -2607,7 +2607,7 @@ class SyncEndpoints:
         Args:
             body: The request body as one mapping, instead of keyword fields.
             output: Path to write the document to, or ``None`` for the bytes.
-            **fields: Body fields as keywords: ``birth``, ``place``, ``lang``, ``format``.
+            **fields: Body fields as keywords: ``birth``, ``place``, ``lang``, ``format``, ``style``, ``bodies``.
 
         Returns:
             The document's bytes, or the path it was written to.

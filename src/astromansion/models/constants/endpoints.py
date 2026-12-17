@@ -629,7 +629,7 @@ class EndpointConstants:
             method="POST",
             path="/v1/render/astrocartography",
             kind="birth_extra",
-            fields=("birth", "place", "lang", "format"),
+            fields=("birth", "place", "lang", "format", "style", "bodies"),
             binary=True,
             enveloped=None,
             summary="Astrocartography map, as the site draws it",

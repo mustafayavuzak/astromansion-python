@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.13
+
+- A chart's `style.show` gains `vertex` and `fortune`, both `True` by
+  default. On a chart cast at a known time the wheel names the Vertex and
+  the Part of Fortune beside the angles, each with its degree, and a style
+  can leave either out alone. `angle_labels` switches ASC, DSC, MC and IC,
+  and with it off the two names go too. The README lists the thirteen
+  parts.
+
+- A wheel whose bodies the request does not choose draws Chiron and leaves
+  out the Mean Node, which stood a degree or two beside the True Node. The
+  data, the tables and the CSV keep the Mean Node. `sign` answers Chiron on
+  every plan.
+
+- `render_png`, and `render_chart` with a PNG, draw at 192 dots per inch
+  unless the request names a `resolution`, twice the drawing's own size.
+  `width` still sets the size in pixels.
+
+- `render_astrocartography` takes `style`, the map's theme, colours, parts,
+  sizes and the axes its lines are drawn at, and `bodies`, at most 10 added
+  beside the ten planets under the plan's rule. The API's schema describes
+  both, and `https://api.astromansion.com/docs` shows them.
+
 ## 0.3.12
 
 - The README lists every setting of a chart's `style`: the 24 colours, the

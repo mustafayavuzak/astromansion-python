@@ -1029,8 +1029,11 @@ what it draws:
   up to 4.
 - `lines`: every line's width, and each aspect's own `color`, `width` and
   `show`, keyed by its name, such as `Square`.
-- `show`: eleven parts that can be switched off, such as `ticks`,
+- `show`: thirteen parts that can be switched off, such as `ticks`,
   `degrees`, `names`, `cusp_degrees`, `watermark` and `canvas_background`.
+  `angle_labels` names ASC, DSC, MC and IC. On a chart cast at a known
+  time, `vertex` and `fortune` each name the Vertex and the Part of
+  Fortune with its degree, and either can be left out alone.
 
 The Chart Designer's "Copy API request" writes a design in this form.
 
