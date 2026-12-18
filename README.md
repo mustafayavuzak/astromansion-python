@@ -1008,8 +1008,8 @@ client.render_chart(
 )
 ```
 
-Presets are `classic`, `minimal`, `ink`, `editorial` and `premium`. With no
-style the server uses `minimal`. Colours use six hexadecimal digits, such
+Presets are `classic`, `minimal`, `ink`, `editorial`, `premium` and
+`professional`. With no style the server uses `minimal`. Colours use six hexadecimal digits, such
 as `#123456`. The server validates style sections, ring order and the
 options each kind reads. `render_svg` and `render_png` also take `style`
 inside their `options`.
@@ -1029,11 +1029,18 @@ what it draws:
   up to 4.
 - `lines`: every line's width, and each aspect's own `color`, `width` and
   `show`, keyed by its name, such as `Square`.
-- `show`: thirteen parts that can be switched off, such as `ticks`,
+- `show`: fourteen parts that can be switched off, such as `ticks`,
   `degrees`, `names`, `cusp_degrees`, `watermark` and `canvas_background`.
   `angle_labels` names ASC, DSC, MC and IC. On a chart cast at a known
   time, `vertex` and `fortune` each name the Vertex and the Part of
-  Fortune with its degree, and either can be left out alone.
+  Fortune with its degree, and either can be left out alone. On a
+  synastry, `outer_angles` names the second person's ASC2 and MC2 beside
+  the first person's numbered angles. Four more parts are drawn only when
+  set `True`. `aspect_glyphs` puts each major aspect's symbol on its line,
+  `axis_badges` runs each angle's line out to a badge that names it,
+  `stacked_degrees` writes each body's degree as a column of its degree,
+  its sign and its minute, and `outer_ring_outside` gives the second chart
+  of a two-chart wheel its own band outside the signs.
 
 The Chart Designer's "Copy API request" writes a design in this form.
 
